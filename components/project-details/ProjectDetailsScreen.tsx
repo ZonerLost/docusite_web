@@ -14,12 +14,7 @@ import { useProjectNotes } from "@/hooks/projects/useProjectNotes";
 import { useSearchHighlights } from "@/hooks/projects/useSearchHighlights";
 import { useExportProjectReport } from "@/hooks/projects/useExportProjectReport";
 import type { DocumentViewerHandle } from "@/types/documentViewer";
-import type {
-  PenColor,
-  PenSize,
-  SelectedFile,
-  Tool,
-} from "@/types/project";
+import type { PenColor, PenSize, SelectedFile, Tool } from "@/types/project";
 
 const TOOL_VALUES: Tool[] = [
   "select",
@@ -66,11 +61,11 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
   const { files: allFiles } = useProjectFiles(project?.id);
   const { url: fileUrl } = useProjectFileUrl(
     project?.id,
-    selectedFile?.name || null
+    selectedFile?.name || null,
   );
   const { photos } = useProjectFilePhotos(
     project?.id || null,
-    selectedFile?.id || null
+    selectedFile?.id || null,
   );
 
   const { exportPdf } = useExportProjectReport({
@@ -80,6 +75,14 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
     photos,
     exportRef,
   });
+
+  const getFullscreenElement = () => {
+    if (typeof document === "undefined") return null;
+    return (document.fullscreenElement ||
+      (document as any).webkitFullscreenElement ||
+      (document as any).msFullscreenElement ||
+      null) as Element | null;
+  };
 
   const enterViewerFullscreen = useCallback(async () => {
     const el = viewerContainerRef.current;
@@ -109,17 +112,19 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
       (document as any).msExitFullscreen;
 
     try {
-      if (document.fullscreenElement && exit) {
+      const fsEl = getFullscreenElement();
+      if (fsEl && fsEl === viewerContainerRef.current && exit) {
         await exit.call(document);
       }
     } catch {}
 
-    setIsViewerFullscreen(document.fullscreenElement === viewerContainerRef.current);
+    setIsViewerFullscreen(
+      getFullscreenElement() === viewerContainerRef.current,
+    );
   }, []);
 
   const toggleViewerFullscreen = useCallback(() => {
-    const isNative =
-      typeof document !== "undefined" && !!document.fullscreenElement;
+    const isNative = getFullscreenElement() === viewerContainerRef.current;
 
     if (isNative || isViewerFullscreen) {
       void exitViewerFullscreen();
@@ -132,9 +137,17 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
   // Keep local state in sync with native Fullscreen API
   useEffect(() => {
     const onChange = () =>
-      setIsViewerFullscreen(document.fullscreenElement === viewerContainerRef.current);
+      setIsViewerFullscreen(
+        getFullscreenElement() === viewerContainerRef.current,
+      );
     document.addEventListener("fullscreenchange", onChange);
-    return () => document.removeEventListener("fullscreenchange", onChange);
+    document.addEventListener("webkitfullscreenchange", onChange as any);
+    document.addEventListener("MSFullscreenChange", onChange as any);
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange);
+      document.removeEventListener("webkitfullscreenchange", onChange as any);
+      document.removeEventListener("MSFullscreenChange", onChange as any);
+    };
   }, []);
 
   // ESC should exit CSS fallback mode (and works as a no-op helper for native mode)
@@ -173,17 +186,17 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
   const handleOpenReportMeta = useCallback(() => setIsReportMetaOpen(true), []);
   const handleCloseReportMeta = useCallback(
     () => setIsReportMetaOpen(false),
-    []
+    [],
   );
   const handleOpenAddNotes = useCallback(() => setIsAddNotesOpen(true), []);
   const handleCloseAddNotes = useCallback(() => setIsAddNotesOpen(false), []);
   const handleOpenAddPictures = useCallback(
     () => setIsAddPicturesOpen(true),
-    []
+    [],
   );
   const handleCloseAddPictures = useCallback(
     () => setIsAddPicturesOpen(false),
-    []
+    [],
   );
   const handleCloseNotes = useCallback(() => setIsNotesOpen(false), []);
 
@@ -205,14 +218,14 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
       if (cfg.color) setPenColor(cfg.color);
       if (cfg.size) setPenSize(cfg.size);
     },
-    []
+    [],
   );
 
   const handleSelectFile = useCallback(
     (file: SelectedFile) => {
       setSelectedFile(file);
     },
-    [setSelectedFile]
+    [setSelectedFile],
   );
 
   const handleToolSelect = useCallback((tool: Tool) => {
@@ -241,7 +254,7 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
 
       setIsAddPicturesOpen(false);
     },
-    [addNote]
+    [addNote],
   );
 
   const handleAddSimpleNote = useCallback(
@@ -253,7 +266,7 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
       } catch {}
       setIsAddNotesOpen(false);
     },
-    [addNote]
+    [addNote],
   );
 
   if (!project) {

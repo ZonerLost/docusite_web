@@ -199,7 +199,7 @@ export default function DocumentViewerHeader(props: Props) {
             <Button
               onClick={onExportPdf}
               variant="primary"
-              className="flex-1 sm:flex-none w-full sm:w-auto"
+              className="flex-1 sm:flex-none"
             >
               <span className="hidden sm:inline">Save & Export</span>
               <span className="sm:hidden">Export</span>

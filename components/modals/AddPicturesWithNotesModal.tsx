@@ -257,8 +257,8 @@ const AddPicturesWithNotesModal: React.FC<AddPicturesWithNotesModalProps> = ({ i
   if (!isOpen || !mounted) return null;
 
   const modalContent = (
-    <div className="fixed inset-0 z-[9998] flex items-center justify-center bg-black bg-opacity-50">
-      <div className="relative z-[9999] bg-white rounded-lg p-6 w-full max-w-sm mx-4">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black bg-opacity-50">
+      <div className="relative z-[10010] bg-white rounded-lg p-6 w-full max-w-sm mx-4">
         <div className="flex items-center justify-between mb-4">
           {selectedIndices.size === 0 ? (
             <>
@@ -428,7 +428,7 @@ const AddPicturesWithNotesModal: React.FC<AddPicturesWithNotesModalProps> = ({ i
 
   const portalRoot =
     (document.fullscreenElement as HTMLElement | null) ||
-    document.getElementById("modal-root") ||
+    document.getElementById('modal-root') ||
     document.body;
 
   return createPortal(modalContent, portalRoot);
