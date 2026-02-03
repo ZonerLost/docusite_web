@@ -46,7 +46,7 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
     useProjectSessionState(projectId);
   const { notes, addNote } = useProjectNotes(project?.id);
 
-  const viewerContainerRef = useRef<HTMLDivElement | null>(null);
+  const viewerContainerRef = useRef<HTMLElement | null>(null);
   const [isViewerFullscreen, setIsViewerFullscreen] = useState(false);
 
   const [isNotesOpen, setIsNotesOpen] = useState(false);
@@ -114,7 +114,7 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
       }
     } catch {}
 
-    setIsViewerFullscreen(false);
+    setIsViewerFullscreen(document.fullscreenElement === viewerContainerRef.current);
   }, []);
 
   const toggleViewerFullscreen = useCallback(() => {
@@ -131,7 +131,8 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
 
   // Keep local state in sync with native Fullscreen API
   useEffect(() => {
-    const onChange = () => setIsViewerFullscreen(!!document.fullscreenElement);
+    const onChange = () =>
+      setIsViewerFullscreen(document.fullscreenElement === viewerContainerRef.current);
     document.addEventListener("fullscreenchange", onChange);
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
