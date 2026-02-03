@@ -1461,13 +1461,13 @@ const DocumentViewer = React.memo(
 
         {previewImage && typeof document !== "undefined"
           ? createPortal(
-              <div
-                className="fixed inset-0 flex items-center justify-center bg-black/60 p-4 pt-8 sm:p-6"
-                role="dialog"
-                aria-modal="true"
-                data-no-export="1"
-                style={{ zIndex: MODAL_BACKDROP_Z }}
-              >
+               <div
+                 className="fixed inset-0 flex items-center justify-center bg-black/60 p-4 pt-8 sm:p-6"
+                 role="dialog"
+                 aria-modal="true"
+                 data-no-export="1"
+                 style={{ zIndex: MODAL_BACKDROP_Z }}
+               >
                 <div
                   className="relative w-full max-w-3xl rounded-lg bg-white p-4 shadow-xl max-h-[calc(100vh-48px)] overflow-y-auto"
                   style={{ zIndex: MODAL_CONTENT_Z }}
@@ -1543,7 +1543,9 @@ const DocumentViewer = React.memo(
                   </div>
                 </div>
               </div>,
-              document.getElementById("modal-root") || document.body
+              (document.fullscreenElement as HTMLElement | null) ||
+                document.getElementById("modal-root") ||
+                document.body
             )
           : null}
 

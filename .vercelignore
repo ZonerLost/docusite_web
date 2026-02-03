@@ -1,0 +1,7 @@
+@"
+.next
+.nextjs
+node_modules
+.vercel
+*.log
+"@ | Out-File -Encoding utf8 .vercelignore

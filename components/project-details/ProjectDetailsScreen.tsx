@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import NotesModal from "@/components/modals/NotesModal";
 import AddNotesModal from "@/components/modals/AddNotesModal";
 import AddPicturesWithNotesModal from "@/components/modals/AddPicturesWithNotesModal";
 import ReportMetaModal from "@/components/modals/ReportMetaModal";
 import DocumentViewerHeader from "@/components/project/DocumentViewerHeader";
 import DocumentViewer from "@/components/project/DocumentViewer";
+import { cn } from "@/lib/utils";
 import { useProjectFiles } from "@/hooks/useProjectFiles";
 import { useProjectFileUrl } from "@/hooks/useProjectFileUrl";
 import useProjectFilePhotos from "@/hooks/useProjectFilePhotos";
@@ -45,6 +46,9 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
     useProjectSessionState(projectId);
   const { notes, addNote } = useProjectNotes(project?.id);
 
+  const viewerContainerRef = useRef<HTMLDivElement | null>(null);
+  const [isViewerFullscreen, setIsViewerFullscreen] = useState(false);
+
   const [isNotesOpen, setIsNotesOpen] = useState(false);
   const [isAddNotesOpen, setIsAddNotesOpen] = useState(false);
   const [isAddPicturesOpen, setIsAddPicturesOpen] = useState(false);
@@ -76,6 +80,81 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
     photos,
     exportRef,
   });
+
+  const enterViewerFullscreen = useCallback(async () => {
+    const el = viewerContainerRef.current;
+    if (!el) return;
+
+    const request =
+      el.requestFullscreen ||
+      (el as any).webkitRequestFullscreen ||
+      (el as any).msRequestFullscreen;
+
+    if (request) {
+      try {
+        await request.call(el);
+        return;
+      } catch {}
+    }
+
+    setIsViewerFullscreen(true);
+  }, []);
+
+  const exitViewerFullscreen = useCallback(async () => {
+    if (typeof document === "undefined") return;
+
+    const exit =
+      document.exitFullscreen ||
+      (document as any).webkitExitFullscreen ||
+      (document as any).msExitFullscreen;
+
+    try {
+      if (document.fullscreenElement && exit) {
+        await exit.call(document);
+      }
+    } catch {}
+
+    setIsViewerFullscreen(false);
+  }, []);
+
+  const toggleViewerFullscreen = useCallback(() => {
+    const isNative =
+      typeof document !== "undefined" && !!document.fullscreenElement;
+
+    if (isNative || isViewerFullscreen) {
+      void exitViewerFullscreen();
+      return;
+    }
+
+    void enterViewerFullscreen();
+  }, [enterViewerFullscreen, exitViewerFullscreen, isViewerFullscreen]);
+
+  // Keep local state in sync with native Fullscreen API
+  useEffect(() => {
+    const onChange = () => setIsViewerFullscreen(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  // ESC should exit CSS fallback mode (and works as a no-op helper for native mode)
+  useEffect(() => {
+    if (!isViewerFullscreen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") void exitViewerFullscreen();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isViewerFullscreen, exitViewerFullscreen]);
+
+  // Prevent background scroll while in fullscreen / overlay mode
+  useEffect(() => {
+    if (!isViewerFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isViewerFullscreen]);
 
   const categories = useMemo(() => {
     const map = new Map<string, number>();
@@ -234,29 +313,30 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
         />
       </div>
 
-      <NotesModal
-        isOpen={isNotesOpen}
-        onClose={handleCloseNotes}
-        onAdd={addNote}
-      />
+        <NotesModal
+          isOpen={isNotesOpen}
+          onClose={handleCloseNotes}
+          onAdd={addNote}
+        />
 
-      <AddNotesModal
-        isOpen={isAddNotesOpen}
-        onClose={handleCloseAddNotes}
-        onAdd={handleAddSimpleNote}
-      />
+        <AddNotesModal
+          isOpen={isAddNotesOpen}
+          onClose={handleCloseAddNotes}
+          onAdd={handleAddSimpleNote}
+        />
 
-      <AddPicturesWithNotesModal
-        isOpen={isAddPicturesOpen}
-        onClose={handleCloseAddPictures}
-        onAdd={handleAddPicturesWithNotes}
-      />
+        <AddPicturesWithNotesModal
+          isOpen={isAddPicturesOpen}
+          onClose={handleCloseAddPictures}
+          onAdd={handleAddPicturesWithNotes}
+        />
 
-      <ReportMetaModal
-        projectId={project.id}
-        isOpen={isReportMetaOpen}
-        onClose={handleCloseReportMeta}
-      />
+        <ReportMetaModal
+          projectId={project.id}
+          isOpen={isReportMetaOpen}
+          onClose={handleCloseReportMeta}
+        />
+      </section>
     </div>
   );
 }

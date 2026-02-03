@@ -4,7 +4,8 @@ import * as React from "react";
 import Button from "@/components/ui/Button";
 import FormInput from "@/components/ui/FormInput";
 import { PDFIcon, SearchIcon, EyeIcon } from "@/components/ui/Icons";
-import { FileTextIcon } from "lucide-react";
+import { FileTextIcon, Maximize2Icon, Minimize2Icon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 import DrawingToolsBar from "./DrawingToolsBar";
 import type { ActiveTab, AnnotationTool, CategoryChip, PenColor, PenSize, SearchResults } from "../types";
@@ -87,7 +88,12 @@ export default function DocumentViewerHeader(props: Props) {
   const [photosModalOpen, setPhotosModalOpen] = React.useState(false);
 
   return (
-    <div className="bg-white border-b border-border-gray rounded-t-xl sticky top-0 z-50">
+    <div
+      className={cn(
+        "bg-white border-b border-border-gray sticky top-0 z-50",
+        isFullscreen ? "rounded-none" : "rounded-t-xl"
+      )}
+    >
       {/* Top Row */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between px-4 sm:px-6 py-4 gap-4">
         <div className="flex flex-col gap-2 min-w-0">
@@ -174,7 +180,27 @@ export default function DocumentViewerHeader(props: Props) {
                 Report Info
               </Button>
             )} */}
-            <Button onClick={onExportPdf} variant="primary" className="w-full sm:w-auto">
+            {onToggleFullscreen && (
+              <button
+                type="button"
+                onClick={onToggleFullscreen}
+                aria-pressed={isFullscreen}
+                aria-label={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+                title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                className="h-11 w-11 shrink-0 rounded-xl border border-border-gray bg-white text-text-gray hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action/40"
+              >
+                {isFullscreen ? (
+                  <Minimize2Icon className="mx-auto h-5 w-5" />
+                ) : (
+                  <Maximize2Icon className="mx-auto h-5 w-5" />
+                )}
+              </button>
+            )}
+            <Button
+              onClick={onExportPdf}
+              variant="primary"
+              className="flex-1 sm:flex-none w-full sm:w-auto"
+            >
               <span className="hidden sm:inline">Save & Export</span>
               <span className="sm:hidden">Export</span>
             </Button>

@@ -360,7 +360,9 @@ const SiteInspectionReportTemplate: React.FC<SiteInspectionReportTemplateProps> 
                 </div>
               </div>
             </div>,
-            document.getElementById("modal-root") || document.body
+            (document.fullscreenElement as HTMLElement | null) ||
+              document.getElementById("modal-root") ||
+              document.body
           )
         : null}
 

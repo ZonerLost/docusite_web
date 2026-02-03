@@ -426,7 +426,12 @@ const AddPicturesWithNotesModal: React.FC<AddPicturesWithNotesModalProps> = ({ i
     </div>
   );
 
-  return createPortal(modalContent, document.body);
+  const portalRoot =
+    (document.fullscreenElement as HTMLElement | null) ||
+    document.getElementById("modal-root") ||
+    document.body;
+
+  return createPortal(modalContent, portalRoot);
 };
 
 export default AddPicturesWithNotesModal;

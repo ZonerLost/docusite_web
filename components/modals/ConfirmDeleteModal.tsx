@@ -35,6 +35,11 @@ const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
     if (e.target === e.currentTarget) onCancel();
   };
 
+  const portalRoot =
+    (document.fullscreenElement as HTMLElement | null) ||
+    document.getElementById("modal-root") ||
+    document.body;
+
   return createPortal(
     (
       <div
@@ -66,7 +71,7 @@ const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
         </div>
       </div>
     ),
-    document.body
+    portalRoot
   );
 };
 
