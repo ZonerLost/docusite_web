@@ -46,6 +46,9 @@ type Props = {
   onAddNote: () => void;
   onOpenFullView?: () => void;
   disableFullView?: boolean;
+
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 };
 
 export default function DocumentViewerHeader(props: Props) {
@@ -83,6 +86,9 @@ export default function DocumentViewerHeader(props: Props) {
     onAddNote,
     onOpenFullView,
     disableFullView,
+
+    isFullscreen = false,
+    onToggleFullscreen,
   } = props;
 
   const [photosModalOpen, setPhotosModalOpen] = React.useState(false);

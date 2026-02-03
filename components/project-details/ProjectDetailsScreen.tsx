@@ -279,53 +279,64 @@ export default function ProjectDetailsScreen({ projectId }: Props) {
 
   return (
     <div className="flex h-screen min-h-0 flex-col bg-gray-100 p-0">
-      <DocumentViewerHeader
-        projectName={project.name}
-        selectedFile={selectedFile}
-        searchQuery={searchQuery}
-        onSearchChange={onSearchChange}
-        onExportPdf={exportPdf}
-        onOpenReportMeta={handleOpenReportMeta}
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-        onAddNote={handleOpenAddNotes}
-        onAddImageNote={handleOpenAddPictures}
-        searchResults={searchResults}
-        onNavigateSearch={navigate}
-        selectedTool={selectedTool}
-        onToolSelect={handleToolSelect}
-        onUndo={handleUndo}
-        onRedo={handleRedo}
-        categories={categories}
-        onCategoryClick={handleHeaderCategoryClick}
-        penColor={penColor}
-        penSize={penSize}
-        onPenSettingsChange={handlePenSettingsChange}
-        onOpenFullView={() =>
-          exportRef.current?.openCompleteView?.() ??
-          exportRef.current?.openFullScreen?.()
-        }
-        disableFullView={!selectedFile || !fileUrl}
-      />
+      <section
+        ref={viewerContainerRef}
+        className={cn(
+          "relative flex flex-1 min-h-0 flex-col",
+          isViewerFullscreen ? "fixed inset-0 z-[9999] bg-white" : "",
+        )}
+      >
+        <div className="shrink-0">
+          <DocumentViewerHeader
+            projectName={project.name}
+            selectedFile={selectedFile}
+            searchQuery={searchQuery}
+            onSearchChange={onSearchChange}
+            onExportPdf={exportPdf}
+            onOpenReportMeta={handleOpenReportMeta}
+            activeTab={activeTab}
+            onTabChange={handleTabChange}
+            onAddNote={handleOpenAddNotes}
+            onAddImageNote={handleOpenAddPictures}
+            searchResults={searchResults}
+            onNavigateSearch={navigate}
+            selectedTool={selectedTool}
+            onToolSelect={handleToolSelect}
+            onUndo={handleUndo}
+            onRedo={handleRedo}
+            categories={categories}
+            onCategoryClick={handleHeaderCategoryClick}
+            penColor={penColor}
+            penSize={penSize}
+            onPenSettingsChange={handlePenSettingsChange}
+            onOpenFullView={() =>
+              exportRef.current?.openCompleteView?.() ??
+              exportRef.current?.openFullScreen?.()
+            }
+            disableFullView={!selectedFile || !fileUrl}
+            isFullscreen={isViewerFullscreen}
+            onToggleFullscreen={toggleViewerFullscreen}
+          />
+        </div>
 
-      <div className="flex-1 min-h-0 overflow-hidden">
-        <DocumentViewer
-          ref={exportRef}
-          project={project}
-          selectedFile={selectedFile}
-          notes={notes}
-          selectedTool={selectedTool}
-          onToolSelect={handleToolSelect}
-          activeTab={activeTab}
-          onAddNote={handleOpenAddNotes}
-          onAddImageNote={handleOpenAddPictures}
-          onUndo={handleUndo}
-          onRedo={handleRedo}
-          onSelectFile={handleSelectFile}
-          penColor={penColor}
-          penSize={penSize}
-        />
-      </div>
+        <div className="flex-1 min-h-0 overflow-hidden">
+          <DocumentViewer
+            ref={exportRef}
+            project={project}
+            selectedFile={selectedFile}
+            notes={notes}
+            selectedTool={selectedTool}
+            onToolSelect={handleToolSelect}
+            activeTab={activeTab}
+            onAddNote={handleOpenAddNotes}
+            onAddImageNote={handleOpenAddPictures}
+            onUndo={handleUndo}
+            onRedo={handleRedo}
+            onSelectFile={handleSelectFile}
+            penColor={penColor}
+            penSize={penSize}
+          />
+        </div>
 
         <NotesModal
           isOpen={isNotesOpen}
