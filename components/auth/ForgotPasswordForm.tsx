@@ -26,7 +26,7 @@ const ForgotPasswordForm: React.FC = () => {
     } catch (e: unknown) {
       const code = (e as any)?.code as string | undefined;
       if (code === 'auth/user-not-found') {
-        // Avoid account enumeration by returning generic success
+      
         toast('If an account exists, a reset link has been sent.');
       } else {
         if (e instanceof FirebaseError) {
