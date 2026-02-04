@@ -170,7 +170,7 @@ export default function DocumentViewerHeader(props: Props) {
           </div>
 
           <div className="flex items-center gap-2">
-            {onOpenFullView && (
+            {/* {onOpenFullView && (
               <Button
                 type="button"
                 variant="outline"
@@ -180,7 +180,7 @@ export default function DocumentViewerHeader(props: Props) {
               >
                 Complete View
               </Button>
-            )}
+            )} */}
             {/* {onOpenReportMeta && (
               <Button type="button" variant="secondary" className="hidden sm:inline-flex" onClick={onOpenReportMeta}>
                 Report Info
