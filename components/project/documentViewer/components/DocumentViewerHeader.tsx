@@ -8,9 +8,18 @@ import { FileTextIcon, Maximize2Icon, Minimize2Icon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import DrawingToolsBar from "./DrawingToolsBar";
-import type { ActiveTab, AnnotationTool, CategoryChip, PenColor, PenSize, SearchResults } from "../types";
+import type {
+  ActiveTab,
+  AnnotationTool,
+  CategoryChip,
+  PenColor,
+  PenSize,
+  SearchResults,
+} from "../types";
 
-const AddPicturesWithNotesModal = React.lazy(() => import("@/components/modals/AddPicturesWithNotesModal"));
+const AddPicturesWithNotesModal = React.lazy(
+  () => import("@/components/modals/AddPicturesWithNotesModal"),
+);
 
 type Props = {
   projectName: string;
@@ -97,7 +106,7 @@ export default function DocumentViewerHeader(props: Props) {
     <div
       className={cn(
         "bg-white border-b border-border-gray sticky top-0 z-50",
-        isFullscreen ? "rounded-none" : "rounded-t-xl"
+        isFullscreen ? "rounded-none" : "rounded-t-xl",
       )}
     >
       {/* Top Row */}
@@ -125,7 +134,9 @@ export default function DocumentViewerHeader(props: Props) {
                   title={`Open ${c.name}`}
                 >
                   <span>{c.name}</span>
-                  <span className="ml-1 text-[10px] text-action/70">{c.count}</span>
+                  <span className="ml-1 text-[10px] text-action/70">
+                    {c.count}
+                  </span>
                 </button>
               ))}
             </div>
@@ -186,12 +197,23 @@ export default function DocumentViewerHeader(props: Props) {
                 Report Info
               </Button>
             )} */}
+
+            <Button
+              onClick={onExportPdf}
+              variant="primary"
+              className="flex-1 sm:flex-none"
+            >
+              <span className="hidden sm:inline">Save & Export</span>
+              <span className="sm:hidden">Export</span>
+            </Button>
             {onToggleFullscreen && (
               <button
                 type="button"
                 onClick={onToggleFullscreen}
                 aria-pressed={isFullscreen}
-                aria-label={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
+                aria-label={
+                  isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
+                }
                 title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
                 className="h-11 w-11 shrink-0 rounded-xl border border-border-gray bg-white text-text-gray hover:bg-gray-50 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action/40"
               >
@@ -202,14 +224,6 @@ export default function DocumentViewerHeader(props: Props) {
                 )}
               </button>
             )}
-            <Button
-              onClick={onExportPdf}
-              variant="primary"
-              className="flex-1 sm:flex-none"
-            >
-              <span className="hidden sm:inline">Save & Export</span>
-              <span className="sm:hidden">Export</span>
-            </Button>
           </div>
         </div>
       </div>
@@ -221,7 +235,9 @@ export default function DocumentViewerHeader(props: Props) {
           onClick={() => onTabChange("view")}
           className={[
             "flex items-center gap-2 transition-colors whitespace-nowrap pb-1",
-            activeTab === "view" ? "text-action border-b-2 border-action" : "text-text-gray hover:text-action",
+            activeTab === "view"
+              ? "text-action border-b-2 border-action"
+              : "text-text-gray hover:text-action",
           ].join(" ")}
         >
           <EyeIcon className="w-4 h-4" />
@@ -233,7 +249,9 @@ export default function DocumentViewerHeader(props: Props) {
           onClick={() => onTabChange("annotate")}
           className={[
             "flex items-center gap-2 transition-colors whitespace-nowrap pb-1",
-            activeTab === "annotate" ? "text-action border-b-2 border-action" : "text-text-gray hover:text-action",
+            activeTab === "annotate"
+              ? "text-action border-b-2 border-action"
+              : "text-text-gray hover:text-action",
           ].join(" ")}
         >
           <FileTextIcon className="w-4 h-4" />
