@@ -6,6 +6,6 @@ export type UserDoc = {
   photoUrl: string;
   fcmToken: string;
   status: "active" | "suspended" | string;
-  createdAt: any; // Firestore serverTimestamp
+  createdAt: any; // Firestore serverTimestamp  rAHISS
 };
 
