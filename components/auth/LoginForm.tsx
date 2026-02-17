@@ -78,8 +78,8 @@ const LoginForm: React.FC = () => {
     <div className="w-full max-w-md mx-auto">
       {/* Logo */}
       <div className="flex justify-start mb-4 sm:mb-6">
-        <div className="w-12 h-12 bg-light-blue rounded-full flex items-center justify-center">
-          <Image src="/DocuSiteIcon.svg" alt="Docusite" width={24} height={24} />
+        <div className="flex items-center justify-center">
+          <Image src="/docusite.svg" alt="Docusite" width={35} height={35} />
         </div>
       </div>
 
