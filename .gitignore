@@ -110,4 +110,5 @@ temp/
 
 
 config/serviceAccountKey.json
+config/credentials.json
 .env.local
